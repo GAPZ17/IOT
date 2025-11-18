@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "Pardo Zapata Gustavo Adolfo",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 0.3, "left": 359.4, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": 176.8, "left": 415.02, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 295.6, "left": 393.6, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -226.97, "left": 284.8, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 400, "left": 300, "attrs": { "color": "white" } }
+  ],
+  "connections": [
+    [ "dht1:VCC", "uno:5V", "red", [] ],
+    [ "dht1:GND", "uno:GND.2", "black", [] ],
+    [ "dht1:SDA", "uno:2", "green", [] ],
+    [ "pir1:VCC", "uno:5V", "red", [] ],
+    [ "pir1:GND", "uno:GND.2", "black", [] ],
+    [ "pir1:OUT", "uno:3", "blue", [] ],
+    [ "servo1:V+", "uno:5V", "red", [] ],
+    [ "servo1:GND", "uno:GND.3", "black", [] ],
+    [ "servo1:PWM", "uno:6", "orange", [] ],
+    [ "lcd1:VSS", "uno:GND.2", "black", [] ],
+    [ "lcd1:VDD", "uno:5V", "red", [] ],
+    [ "lcd1:V0", "uno:GND.2", "black", [] ],
+    [ "lcd1:RS", "uno:8", "yellow", [] ],
+    [ "lcd1:RW", "uno:GND.2", "black", [] ],
+    [ "lcd1:E", "uno:9", "orange", [] ],
+    [ "lcd1:D4", "uno:10", "green", [] ],
+    [ "lcd1:D5", "uno:11", "blue", [] ],
+    [ "lcd1:D6", "uno:12", "purple", [] ],
+    [ "lcd1:D7", "uno:13", "gray", [] ],
+    [ "lcd1:A", "uno:5V", "red", [] ],
+    [ "lcd1:K", "uno:GND.2", "black", [] ],
+    [ "led1:C", "uno:GND.3", "black", [] ],
+    [ "led1:A", "uno:7", "yellow", [] ]
+  ],
+  "dependencies": { "adafruit/DHT-sensor-library": "*", "arduino-libraries/Servo": "*" }
+}
